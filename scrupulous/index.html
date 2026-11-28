@@ -42,7 +42,7 @@ try {
     const wasm = await init({ module_or_path: wasmBytes });
     window.wasmBindings = bindings;
     dispatchEvent(new CustomEvent("TrunkApplicationStarted", { detail: { wasm } }));
-    status?.remove();
+    document.getElementById("scrupulous-loading")?.remove();
 } catch (error) {
     console.error("Could not initialize Scrupulous:", error);
     if (status) {
