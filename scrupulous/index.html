@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#18181b" />
+    <title>Scrupulous · Screenplay Editor</title>
+
+
+<script type="module">
+import init, * as bindings from "/scrupulous/scrupulous-studio-web-b8a3946ecd742bb9.js";
+
+const wasmParts = ["/scrupulous/scrupulous-wasm-000.part", "/scrupulous/scrupulous-wasm-001.part", "/scrupulous/scrupulous-wasm-002.part", "/scrupulous/scrupulous-wasm-003.part"];
+const expectedWasmBytes = 128421707;
+const status = document.getElementById("scrupulous-load-status");
+
+try {
+    const wasmBytes = new Uint8Array(expectedWasmBytes);
+    let offset = 0;
+
+    for (let index = 0; index < wasmParts.length; index += 1) {
+        if (status) {
+            status.textContent = `Downloading Scrupulous app files (${index + 1}/${wasmParts.length})…`;
+        }
+        const response = await fetch(wasmParts[index]);
+        if (!response.ok) {
+            throw new Error(`Could not load app file ${index + 1}: HTTP ${response.status}`);
+        }
+        const chunk = new Uint8Array(await response.arrayBuffer());
+        if (offset + chunk.byteLength > expectedWasmBytes) {
+            throw new Error("App files are larger than expected.");
+        }
+        wasmBytes.set(chunk, offset);
+        offset += chunk.byteLength;
+    }
+
+    if (offset !== expectedWasmBytes) {
+        throw new Error(`App files are incomplete (${offset} of ${expectedWasmBytes} bytes).`);
+    }
+    if (status) status.textContent = "Starting Scrupulous…";
+
+    const wasm = await init({ module_or_path: wasmBytes });
+    window.wasmBindings = bindings;
+    dispatchEvent(new CustomEvent("TrunkApplicationStarted", { detail: { wasm } }));
+    status?.remove();
+} catch (error) {
+    console.error("Could not initialize Scrupulous:", error);
+    if (status) {
+        status.textContent = "Scrupulous could not load. Refresh the page to try again.";
+        status.classList.add("scrupulous-load-error");
+    }
+}
+</script>
+
+
+    <link rel="icon" type="image/png" href="ai.storyteller.scrupulous-studio.png" />
+
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: #18181b;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: #f4f4f5;
+      }
+
+      #scrupulous_studio_canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+      }
+
+
+      #scrupulous-loading {
+        position: fixed; z-index: 10; left: 50%; top: 50%; transform: translate(-50%, -50%);
+        max-width: min(34rem, calc(100vw - 40px)); padding: 18px 22px; border-radius: 12px;
+        background: #27272a; color: #f4f4f5; font: 15px/1.5 system-ui, sans-serif;
+        box-shadow: 0 8px 36px rgba(0, 0, 0, .35);
+      }
+      #scrupulous-loading.scrupulous-load-error { color: #fecaca; }
+
+    </style>
+  <link rel="modulepreload" href="/scrupulous/scrupulous-studio-web-b8a3946ecd742bb9.js" crossorigin="anonymous" integrity="sha384-TQ0vqXSqDYDD7E/AvUaU6fXndxnCwuAnR1PsUAzZ1FFRMD23EZqbWqPc68017gzJ"></head>
+  <body>
+    <canvas id="scrupulous_studio_canvas"></canvas>
+  <div id="scrupulous-loading" role="status" aria-live="polite"><span id="scrupulous-load-status">Preparing the browser app… The first load downloads about 123 MiB.</span></div>
+  </body>
+</html>
