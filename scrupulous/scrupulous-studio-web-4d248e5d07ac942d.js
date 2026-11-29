@@ -2210,7 +2210,7 @@ function __wbg_get_imports() {
         },
         __wbindgen_generic_0000000000000003: function(arg0, arg1) {
             // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("ErrorEvent")], shim_idx: 5084, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_15493);
+            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_15492);
             return ret;
         },
         __wbindgen_generic_0000000000000004: function(arg0, arg1) {
@@ -2220,7 +2220,7 @@ function __wbg_get_imports() {
         },
         __wbindgen_generic_0000000000000005: function(arg0, arg1) {
             // Cast intrinsic for `Closure(Closure { owned: true, function: Function { arguments: [NamedExternref("MessageEvent")], shim_idx: 5084, ret: Unit, inner_ret: Some(Unit) }, mutable: true }) -> Externref`.
-            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_15493_29);
+            const ret = makeMutClosure(arg0, arg1, __wasm_bindgen_func_elem_15492_29);
             return ret;
         },
         __wbindgen_generic_0000000000000006: function(arg0, arg1) {
@@ -2297,16 +2297,16 @@ function __wasm_bindgen_func_elem_829(arg0, arg1, arg2) {
     wasm.__wasm_bindgen_func_elem_829(arg0, arg1, arg2);
 }
 
-function __wasm_bindgen_func_elem_15493(arg0, arg1, arg2) {
-    wasm.__wasm_bindgen_func_elem_15493(arg0, arg1, arg2);
+function __wasm_bindgen_func_elem_15492(arg0, arg1, arg2) {
+    wasm.__wasm_bindgen_func_elem_15492(arg0, arg1, arg2);
 }
 
 function __wasm_bindgen_func_elem_829_28(arg0, arg1, arg2) {
     wasm.__wasm_bindgen_func_elem_829_28(arg0, arg1, arg2);
 }
 
-function __wasm_bindgen_func_elem_15493_29(arg0, arg1, arg2) {
-    wasm.__wasm_bindgen_func_elem_15493_29(arg0, arg1, arg2);
+function __wasm_bindgen_func_elem_15492_29(arg0, arg1, arg2) {
+    wasm.__wasm_bindgen_func_elem_15492_29(arg0, arg1, arg2);
 }
 
 function __wasm_bindgen_func_elem_3939(arg0, arg1, arg2, arg3) {

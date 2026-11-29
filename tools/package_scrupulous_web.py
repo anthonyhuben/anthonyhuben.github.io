@@ -145,7 +145,7 @@ def package(dist: Path, worker_dist: Path) -> None:
         raise SystemExit("Trunk index.html did not contain its expected module bootstrap")
     page = script_pattern.sub(loader_script(js_files[0].name, part_names, wasm.stat().st_size), page, count=1)
     page = re.sub(
-        r'<link rel="preload" href="/scrupulous/[^\"]*_bg\.wasm"[^>]*>',
+        r'<link rel="(?:preload|modulepreload)" href="[^\"]*scrupulous-studio-web[^\"]*(?:\.js|_bg\.wasm)"[^>]*>',
         "",
         page,
     )
