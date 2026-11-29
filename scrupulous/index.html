@@ -8,10 +8,10 @@
 
 
 <script type="module">
-import init, * as bindings from "/scrupulous/scrupulous-studio-web-6bdc46911709e2d4.js";
+import init, * as bindings from "/scrupulous/scrupulous-studio-web-f5a3ea7970e056ef.js";
 
 const wasmParts = ["/scrupulous/scrupulous-wasm-000.part", "/scrupulous/scrupulous-wasm-001.part", "/scrupulous/scrupulous-wasm-002.part", "/scrupulous/scrupulous-wasm-003.part"];
-const expectedWasmBytes = 129875620;
+const expectedWasmBytes = 129985442;
 const status = document.getElementById("scrupulous-load-status");
 
 try {
@@ -62,6 +62,9 @@ try {
 
 
 
+
+
+
     <link rel="icon" type="image/png" href="ai.storyteller.scrupulous-studio.png" />
 
     <style>
@@ -96,7 +99,7 @@ try {
       #scrupulous-loading.scrupulous-load-error { color: #fecaca; }
 
     </style>
-  <link rel="modulepreload" href="/scrupulous/scrupulous-studio-web-6bdc46911709e2d4.js" crossorigin="anonymous" integrity="sha384-Q41urECJkUI+tbfpBovfWKvg2IOVNUfP9sLiczRj2m+/pDtqykB67+GjWY+JkqHR"></head>
+  <link rel="modulepreload" href="/scrupulous-studio-web-f5a3ea7970e056ef.js" crossorigin="anonymous" integrity="sha384-NoR0k14nY8tmoroQhQbF4xDn0Z2UEuIacA/za5wlxowZKLTFyiKNu4d3KwDEM/xY"><link rel="preload" href="/scrupulous-studio-web-d0348c2633529f91_bg.wasm" crossorigin="anonymous" integrity="sha384-F0ePkiQYQ65mKmjUPxyO6XqsGGeuoVrH0IMMwBT1CHAe6FVOKiWAMdG0GDg++4Gz" as="fetch" type="application/wasm"></head>
   <body>
     <canvas id="scrupulous_studio_canvas"></canvas>
   <div id="scrupulous-loading" role="status" aria-live="polite"><span id="scrupulous-load-status">Preparing the browser app… The first load downloads about 123 MiB.</span></div>
