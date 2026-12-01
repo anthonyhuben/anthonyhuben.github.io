@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b1625">
+    <meta name="description" content="Cut the ice and protect your charges in Icebreaker, a vector arcade puzzle game.">
+    <title>Icebreaker</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: #0b1625;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: calc(100% - 26px);
+            outline: none;
+            touch-action: none;
+        }
+        footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            height: 26px;
+            color: #a5bed0;
+            font: 0.75rem system-ui, sans-serif;
+        }
+        footer a {
+            color: inherit;
+        }
+        footer a:hover, footer a:focus-visible {
+            color: #8be6f1;
+        }
+        #loading {
+            position: absolute;
+            top: 48%;
+            inset-inline: 1rem;
+            margin: 0;
+            color: #d9eff7;
+            font: 1rem system-ui, sans-serif;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="glcanvas" tabindex="0" aria-label="Icebreaker arcade game"></canvas>
+    <p id="loading" role="status">Loading Icebreaker…</p>
+    <noscript>Enable JavaScript to play Icebreaker.</noscript>
+    <footer>
+        <a href="icebreaker-source.tar.gz">Source code</a>
+        <a href="LICENSE.txt" type="text/plain">License</a>
+        <a href="THIRD-PARTY-NOTICES.txt">Third-party notices</a>
+    </footer>
+    <script src="vendor/miniquad-0.4.11.js"></script>
+    <script src="icebreaker.js"></script>
+</body>
+</html>
